@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1,
+    "terim": "DNS",
+    "ingilizce": "Domain Name System",
+    "hafta": 3,
+    "tanim": "Alan adlarını sisteme kaydedip IP adresiyle eşleştiren sistem",
+    "ornek": "Tarayıcıya ornek.com yazıldığında sırayla Tarayıcı - İşletim sistemi - Resolver - Root - TLD - Authoritative bakılır"
+  },
+  {
+    "id": 2,
+    "terim": "Durum kodu",
+    "ingilizce": "Status code",
+    "hafta": 3,
+    "tanim": "Sunucunun HTTP isteğine verdiği yanıtın sonucunu belirten kod",
+    "ornek": "200 = Başarılı, 404 = Sayfa Bulunamadı"
+  },
+  {
+    "id": 3,
+    "terim": "İstemci-sunucu mimarisi",
+    "ingilizce": "Client-server architecture",
+    "hafta": 3,
+    "tanim": "İstemcinin istek gönderdiği, sunucunun bu isteğe yanıt verdiği mimari model",
+    "ornek": "Tarayıcı web sayfası ister, sunucu HTML dosyasını gönderir"
+  },
+  {
+    "id": 4,
+    "terim": "Commit",
+    "ingilizce": "Commit",
+    "hafta": 4,
+    "tanim": "Git'te projenin o andaki değişikliklerini açıklama mesajıyla kaydeder",
+    "ornek": "git commit -m \"mesaj\""
+  },
+  {
+    "id": 5,
+    "terim": "Dal",
+    "ingilizce": "Branch",
+    "hafta": 4,
+    "tanim": "Ana koddan bağımsız çalışabilmek için ayrılan paralel geliştirme dalı",
+    "ornek": "git branch yeni-ozellik ile dal oluşturulur, git checkout yeni-ozellik ile o dala geçilir"
+  },
+  {
+    "id": 6,
+    "terim": "Semantik HTML",
+    "ingilizce": "Semantic HTML",
+    "hafta": 5,
+    "tanim": "İçeriğin anlamını belirten etiketlerin kullanıldığı HTML yazım biçimi",
+    "ornek": "Her yerde <div> kullanmak yerine <header>, <nav>, <main> ve <footer> kullanmak"
+  },
+  {
+    "id": 7,
+    "terim": "Kutu modeli",
+    "ingilizce": "Box model",
+    "hafta": 5,
+    "tanim": "Her HTML öğesinin içerik, iç boşluk, kenar ve dış boşluk katmanlarından oluşan bir kutu olarak ele alınması",
+    "ornek": "div { width: 200px; padding: 10px; border: 2px solid black; margin: 20px; }"
+  },
+  {
+    "id": 8,
+    "terim": "Flexbox",
+    "ingilizce": "Flexbox",
+    "hafta": 5,
+    "tanim": "ğeleri satır, sütun olarak hizalayan CSS yerleşim modeli",
+    "ornek": ".kapsayici { display: flex; justify-content: center; align-items: center; }"
+  },
+  {
+    "id": 9,
+    "terim": "DOM",
+    "ingilizce": "Document Object Model",
+    "hafta": 6,
+    "tanim": "Tarayıcının HTML belgesini, JavaScript ile erişilip değiştirilebilen ağaç yapısında nesneler olarak temsil etmesi",
+    "ornek": "document.getElementById(\"baslik\").textContent = \"Merhaba\";"
+  },
+  {
+    "id": 10,
+    "terim": "Olay",
+    "ingilizce": "Event",
+    "hafta": 6,
+    "tanim": "Kullanıcının ya da tarayıcının tetiklediği tıklama, tuşa basma, sayfa yüklenmesi gibi durumlar; JavaScript bunlara tepki verebilir",
+    "ornek": "buton.addEventListener(\"click\", () => alert(\"Tıklandı!\"));"
+  },
+  {
+    "id": 11,
+    "terim": "JSON",
+    "ingilizce": "JavaScript Object Notation",
+    "hafta": 7,
+    "tanim": "Veriyi değer çiftleri halinde metin olarak ifade eden okunaklı veri alışverişi formatı",
+    "ornek": "{ \"ad\": \"Adem\", \"sinif\": 2 }"
+  },
+  {
+    "id": 12,
+    "terim": "Promise",
+    "ingilizce": "Promise",
+    "hafta": 7,
+    "tanim": "Asenkron bir işlemin ileride başarıyla tamamlanacağını ya da hata vereceğini temsil eden JavaScript nesnesi",
+    "ornek": "new Promise((resolve) => setTimeout(() => resolve(\"Bitti\"), 1000)).then(console.log);"
+  },
+  {
+    "id": 13,
+    "terim": "fetch",
+    "ingilizce": "Fetch API",
+    "hafta": 7,
+    "tanim": "Tarayıcıdan sunucuya HTTP isteği gönderen ve sonuç olarak bir Promise döndüren JavaScript fonksiyonu",
+    "ornek": "fetch(\"https://api.ornek.com/veri\").then(r => r.json()).then(veri => console.log(veri));"
+  },
+  {
+    "id": 14,
+    "terim": "Bileşen",
+    "ingilizce": "Component",
+    "hafta": 9,
+    "tanim": "Arayüzün yeniden kullanılabilen, kendi içinde bağımsız parçası",
+    "ornek": "function Buton() { return <button>Gönder</button>; }"
+  },
+  {
+    "id": 15,
+    "terim": "Durum",
+    "ingilizce": "State",
+    "hafta": 9,
+    "tanim": "Bir bileşenin zamanla değişen verisi",
+    "ornek": "const [sayac, setSayac] = useState(0);  // setSayac(sayac + 1) ekranı günceller"
+  }
+]
