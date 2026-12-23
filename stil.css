@@ -1,12 +1,32 @@
-/* Renkler tek yerde dursun, değiştirmek kolay olsun */
+/* Renkler kişisel sitemdekiyle aynı: sevdiğim bir karakterden alınma */
 :root {
-  --zemin: #f3f5f4;
-  --kart: #ffffff;
-  --yazi: #1d2b28;
+  --SSwhite: #F4F6F9;
+  --SSwhite-pure: #ffffff;
+  --SSgreen: #1F7A4D;
+  --SSorange: #E67E33;
+  --SSgold: #e5c158;
+  --SSblue: #28b2cd;
+  --SSdarkgreen: #1c2826;
+
+  /* Açık tema: hangi renk nerede kullanılıyor */
+  --zemin: var(--SSwhite);
+  --kart: var(--SSwhite-pure);
+  --yazi: var(--SSdarkgreen);
   --soluk: #55655f;
-  --cizgi: #cfd8d4;
-  --vurgu: #0b6b57;
-  --vurgu-yazi: #ffffff;
+  --cizgi: #c5cdc9;
+  --bant: var(--SSgreen);
+  --baslik: var(--SSgreen);
+}
+
+/* Koyu tema: aynı renklerin koyu zemine uygun hâli */
+body.koyu {
+  --zemin: var(--SSdarkgreen);
+  --kart: #263632;
+  --yazi: var(--SSwhite);
+  --soluk: #a9bab4;
+  --cizgi: #435650;
+  --bant: #17593a;
+  --baslik: var(--SSgold);
 }
 
 * {
@@ -14,13 +34,34 @@
 }
 
 body {
-  margin: 0 auto;
-  max-width: 1100px;
-  padding: 24px 16px;
+  margin: 0;
   background: var(--zemin);
   color: var(--yazi);
   font-family: "Segoe UI", Arial, sans-serif;
   line-height: 1.5;
+}
+
+/* İçerik en fazla 1100px olsun, renkli bantlar ekranı kaplasın */
+header,
+nav,
+main,
+footer {
+  padding: 16px max(16px, calc((100% - 1100px) / 2));
+}
+
+header,
+footer {
+  background: var(--bant);
+  color: var(--SSwhite-pure);
+}
+
+header {
+  border-bottom: 4px solid var(--SSgold);
+}
+
+footer {
+  margin-top: 32px;
+  border-top: 4px solid var(--SSgold);
 }
 
 h1 {
@@ -29,16 +70,11 @@ h1 {
 }
 
 header p,
-footer {
-  margin-top: 4px;
-  color: var(--soluk);
+footer p {
+  margin: 4px 0 0;
 }
 
 /* Arama ve hafta düğmeleri */
-nav {
-  margin: 24px 0;
-}
-
 nav label {
   display: block;
   margin-bottom: 4px;
@@ -54,6 +90,11 @@ nav label {
   background: var(--kart);
   color: var(--yazi);
   font: inherit;
+}
+
+#arama:focus {
+  outline: 2px solid var(--SSblue);
+  border-color: var(--SSblue);
 }
 
 #haftalar {
@@ -74,13 +115,14 @@ button {
 }
 
 button:hover {
-  border-color: var(--vurgu);
+  border-color: var(--SSorange);
 }
 
 button.secili {
-  border-color: var(--vurgu);
-  background: var(--vurgu);
-  color: var(--vurgu-yazi);
+  border-color: var(--SSorange);
+  background: var(--SSorange);
+  color: var(--SSdarkgreen);
+  font-weight: bold;
 }
 
 /* Kartlar: sığdığı kadar sütun, telefonda tek sütun */
@@ -98,7 +140,10 @@ button.secili {
 }
 
 .kart h2 {
-  margin: 0;
+  margin: 0 0 4px;
+  padding-left: 10px;
+  border-left: 6px solid var(--SSorange);
+  color: var(--baslik);
   font-size: 1.25rem;
 }
 
@@ -120,8 +165,4 @@ button.secili {
   font-family: Consolas, monospace;
   font-size: 0.875rem;
   overflow-wrap: anywhere;
-}
-
-footer {
-  margin-top: 32px;
 }
