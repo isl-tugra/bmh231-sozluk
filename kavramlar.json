@@ -4,7 +4,7 @@
     "terim": "DNS",
     "ingilizce": "Domain Name System",
     "hafta": 3,
-    "tanim": "Alan adlarını sisteme kaydedip IP adresiyle eşleştiren sistem",
+    "tanim": "Yazdığımız alan adını, sunucunun IP adresine çeviren sistem",
     "ornek": "Tarayıcıya ornek.com yazıldığında sırayla Tarayıcı - İşletim sistemi - Resolver - Root - TLD - Authoritative bakılır"
   },
   {
@@ -41,6 +41,14 @@
   },
   {
     "id": 6,
+    "terim": "npm",
+    "ingilizce": "Node Package Manager",
+    "hafta": 4,
+    "tanim": "Başkalarının yazdığı hazır JavaScript paketlerini tek komutla projeye eklemeye yarayan araç",
+    "ornek": "npm install express yazınca Express projeye iner"
+  },
+  {
+    "id": 7,
     "terim": "Semantik HTML",
     "ingilizce": "Semantic HTML",
     "hafta": 5,
@@ -48,7 +56,7 @@
     "ornek": "Her yerde <div> kullanmak yerine <header>, <nav>, <main> ve <footer> kullanmak"
   },
   {
-    "id": 7,
+    "id": 8,
     "terim": "Kutu modeli",
     "ingilizce": "Box model",
     "hafta": 5,
@@ -56,15 +64,15 @@
     "ornek": "div { width: 200px; padding: 10px; border: 2px solid black; margin: 20px; }"
   },
   {
-    "id": 8,
+    "id": 9,
     "terim": "Flexbox",
     "ingilizce": "Flexbox",
     "hafta": 5,
-    "tanim": "ğeleri satır, sütun olarak hizalayan CSS yerleşim modeli",
+    "tanim": "Öğeleri satır, sütun olarak hizalayan CSS yerleşim modeli",
     "ornek": ".kapsayici { display: flex; justify-content: center; align-items: center; }"
   },
   {
-    "id": 9,
+    "id": 10,
     "terim": "DOM",
     "ingilizce": "Document Object Model",
     "hafta": 6,
@@ -72,7 +80,7 @@
     "ornek": "document.getElementById(\"baslik\").textContent = \"Merhaba\";"
   },
   {
-    "id": 10,
+    "id": 11,
     "terim": "Olay",
     "ingilizce": "Event",
     "hafta": 6,
@@ -80,7 +88,15 @@
     "ornek": "buton.addEventListener(\"click\", () => alert(\"Tıklandı!\"));"
   },
   {
-    "id": 11,
+    "id": 12,
+    "terim": "Olay dinleyici",
+    "ingilizce": "Event listener",
+    "hafta": 6,
+    "tanim": "Bir olay olduğunda hangi fonksiyonun çalışacağını söylediğimiz yapı; olay olana kadar bekler",
+    "ornek": "arama.addEventListener(\"input\", ara);  // kutuya her yazışta ara çalışır"
+  },
+  {
+    "id": 13,
     "terim": "JSON",
     "ingilizce": "JavaScript Object Notation",
     "hafta": 7,
@@ -88,7 +104,7 @@
     "ornek": "{ \"ad\": \"Adem\", \"sinif\": 2 }"
   },
   {
-    "id": 12,
+    "id": 14,
     "terim": "Promise",
     "ingilizce": "Promise",
     "hafta": 7,
@@ -96,7 +112,7 @@
     "ornek": "new Promise((resolve) => setTimeout(() => resolve(\"Bitti\"), 1000)).then(console.log);"
   },
   {
-    "id": 13,
+    "id": 15,
     "terim": "fetch",
     "ingilizce": "Fetch API",
     "hafta": 7,
@@ -104,7 +120,7 @@
     "ornek": "fetch(\"https://api.ornek.com/veri\").then(r => r.json()).then(veri => console.log(veri));"
   },
   {
-    "id": 14,
+    "id": 16,
     "terim": "Bileşen",
     "ingilizce": "Component",
     "hafta": 9,
@@ -112,11 +128,115 @@
     "ornek": "function Buton() { return <button>Gönder</button>; }"
   },
   {
-    "id": 15,
+    "id": 17,
     "terim": "Durum",
     "ingilizce": "State",
     "hafta": 9,
     "tanim": "Bir bileşenin zamanla değişen verisi",
     "ornek": "const [sayac, setSayac] = useState(0);  // setSayac(sayac + 1) ekranı günceller"
+  },
+  {
+    "id": 18,
+    "terim": "React",
+    "ingilizce": "React",
+    "hafta": 9,
+    "tanim": "Arayüzü bileşenlere bölerek yazdığımız JavaScript kütüphanesi; veri değişince ekranı kendisi günceller",
+    "ornek": "Sayaç değişince sayıyı elle değiştirmeyiz, setSayac çağırırız ve React ekranı yeniler"
+  },
+  {
+    "id": 19,
+    "terim": "CSR",
+    "ingilizce": "Client-Side Rendering",
+    "hafta": 10,
+    "tanim": "Sunucunun neredeyse boş bir HTML gönderdiği, sayfanın içeriğini tarayıcıda JavaScript'in oluşturduğu yöntem",
+    "ornek": "Bu sözlük de böyle: Ctrl+U ile bakınca kartlar görünmez, çünkü onları betik.js oluşturuyor"
+  },
+  {
+    "id": 20,
+    "terim": "SSR",
+    "ingilizce": "Server-Side Rendering",
+    "hafta": 10,
+    "tanim": "Sayfa her istendiğinde HTML'in sunucuda hazırlanıp tarayıcıya dolu gönderilmesi",
+    "ornek": "Haber sitesi: içerik sık değişir ve Google'da çıkması gerekir"
+  },
+  {
+    "id": 21,
+    "terim": "SSG",
+    "ingilizce": "Static Site Generation",
+    "hafta": 10,
+    "tanim": "HTML sayfalarının kimse istemeden önce, proje derlenirken bir kez üretilmesi; sunucu sadece hazır dosyayı verir",
+    "ornek": "Blog sitesi: yazılar seyrek değişir, değişince site yeniden derlenir"
+  },
+  {
+    "id": 22,
+    "terim": "Hydration",
+    "ingilizce": "Hydration",
+    "hafta": 10,
+    "tanim": "Sunucudan hazır gelen HTML'e JavaScript'in sonradan bağlanması; sayfa önce görünür, düğmeler bundan sonra çalışır",
+    "ornek": "Sayfa açıldı ama düğme tepki vermiyorsa JavaScript henüz bağlanmamış olabilir"
+  },
+  {
+    "id": 23,
+    "terim": "Yönlendirme",
+    "ingilizce": "Routing",
+    "hafta": 11,
+    "tanim": "Gelen isteğin adresine ve yöntemine bakıp hangi fonksiyonun çalışacağına karar verilmesi",
+    "ornek": "GET /api/kavramlar gelirse kavramları listeleyen fonksiyon çalışır"
+  },
+  {
+    "id": 24,
+    "terim": "Ara katman",
+    "ingilizce": "Middleware",
+    "hafta": 11,
+    "tanim": "İstek asıl fonksiyona varmadan önce araya girip çalışan kod; aynı kontrolü her yere tekrar yazmaktan kurtarır",
+    "ornek": "Kullanıcı giriş yapmamışsa istek not sayfasına ulaşmadan geri çevrilir"
+  },
+  {
+    "id": 25,
+    "terim": "ORM",
+    "ingilizce": "Object-Relational Mapping",
+    "hafta": 11,
+    "tanim": "Veritabanı tablolarını koddaki nesneler gibi kullanmamızı sağlayan araç; SQL'i bizim yerimize o yazar",
+    "ornek": "Kavram.findAll() yazarız, arka planda SELECT * FROM kavramlar çalışır"
+  },
+  {
+    "id": 26,
+    "terim": "MVC",
+    "ingilizce": "Model-View-Controller",
+    "hafta": 11,
+    "tanim": "Kodu üçe ayırma düzeni: Model veriyle ilgilenir, View ekranda görüneni hazırlar, Controller isteği alıp ikisini yönetir",
+    "ornek": "Sayfanın görünüşü değişecekse sadece View'a dokunmak yeter"
+  },
+  {
+    "id": 27,
+    "terim": "Birincil anahtar",
+    "ingilizce": "Primary key",
+    "hafta": 12,
+    "tanim": "Tablodaki her satırı diğerlerinden ayıran, tekrar edemeyen sütun",
+    "ornek": "İki öğrencinin adı aynı olabilir ama öğrenci numarası aynı olamaz"
+  },
+  {
+    "id": 28,
+    "terim": "Yabancı anahtar",
+    "ingilizce": "Foreign key",
+    "hafta": 12,
+    "tanim": "Başka bir tablonun birincil anahtarını tutan sütun; iki tablo böyle bağlanır",
+    "ornek": "kavramlar tablosundaki hafta_no, haftalar tablosundaki no sütununu gösterir"
+  },
+  {
+    "id": 29,
+    "terim": "CRUD",
+    "ingilizce": "Create, Read, Update, Delete",
+    "hafta": 12,
+    "tanim": "Veriyle yaptığımız dört temel iş: ekleme, okuma, güncelleme ve silme",
+    "ornek": "SQL'de sırasıyla INSERT, SELECT, UPDATE, DELETE"
+  },
+  {
+    "id": 30,
+    "terim": "SQL enjeksiyonu",
+    "ingilizce": "SQL injection",
+    "hafta": 12,
+    "tanim": "Kullanıcının kutuya yazdığı metnin SQL sorgusuna olduğu gibi eklenmesinden doğan açık; kötü niyetli biri sorguyu değiştirebilir",
+    "ornek": "Çözüm parametreli sorgu: SELECT * FROM kavramlar WHERE terim = ?"
   }
 ]
