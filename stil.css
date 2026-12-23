@@ -1,0 +1,127 @@
+/* Renkler tek yerde dursun, değiştirmek kolay olsun */
+:root {
+  --zemin: #f3f5f4;
+  --kart: #ffffff;
+  --yazi: #1d2b28;
+  --soluk: #55655f;
+  --cizgi: #cfd8d4;
+  --vurgu: #0b6b57;
+  --vurgu-yazi: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0 auto;
+  max-width: 1100px;
+  padding: 24px 16px;
+  background: var(--zemin);
+  color: var(--yazi);
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.5;
+}
+
+h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+header p,
+footer {
+  margin-top: 4px;
+  color: var(--soluk);
+}
+
+/* Arama ve hafta düğmeleri */
+nav {
+  margin: 24px 0;
+}
+
+nav label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+#arama {
+  width: 100%;
+  max-width: 420px;
+  padding: 10px 12px;
+  border: 1px solid var(--cizgi);
+  border-radius: 6px;
+  background: var(--kart);
+  color: var(--yazi);
+  font: inherit;
+}
+
+#haftalar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+button {
+  padding: 8px 14px;
+  border: 1px solid var(--cizgi);
+  border-radius: 6px;
+  background: var(--kart);
+  color: var(--yazi);
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: var(--vurgu);
+}
+
+button.secili {
+  border-color: var(--vurgu);
+  background: var(--vurgu);
+  color: var(--vurgu-yazi);
+}
+
+/* Kartlar: sığdığı kadar sütun, telefonda tek sütun */
+#kartlar {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: 16px;
+}
+
+.kart {
+  padding: 16px;
+  border: 1px solid var(--cizgi);
+  border-radius: 8px;
+  background: var(--kart);
+}
+
+.kart h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.kart p {
+  margin: 8px 0 0;
+}
+
+.kart .ingilizce,
+.kart .hafta {
+  margin-top: 0;
+  color: var(--soluk);
+  font-size: 0.9rem;
+}
+
+.kart .ornek {
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--zemin);
+  font-family: Consolas, monospace;
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+footer {
+  margin-top: 32px;
+}
