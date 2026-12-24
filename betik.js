@@ -1,6 +1,6 @@
 // JSON'dan gelen bütün kavramlar burada durur
 let kavramlar = [];
-
+let seciliHafta = "tumu";
 const durum = document.getElementById("durum");
 const kartlar = document.getElementById("kartlar");
 const arama = document.getElementById("arama");
@@ -61,13 +61,27 @@ async function kavramlariYukle() {
     durum.textContent = "Kavramlar yüklenemedi. Sayfayı yenileyip tekrar deneyin.";
   }
 }
-arama.addEventListener("input",()=>{
+function suz() {
   const aranan = arama.value.toLocaleLowerCase("tr");
-kartlariCiz(kavramlar.filter(k =>
-  k.terim.toLocaleLowerCase("tr").includes(aranan) ||
-  k.tanim.toLocaleLowerCase("tr").includes(aranan)
-));
-})
+  kartlariCiz(kavramlar.filter(k =>
+    (k.terim.toLocaleLowerCase("tr").includes(aranan) ||
+     k.tanim.toLocaleLowerCase("tr").includes(aranan)) &&
+    (seciliHafta === "tumu" || k.hafta === Number(seciliHafta))
+  ));
+}
+  
+arama.addEventListener("input",suz);
 
+//seçili haftayı değiştirme
+const dugmeler = document.querySelectorAll("#haftalar button");
+for (const dugme of dugmeler) {
+  dugme.addEventListener("click", () => {
+    seciliHafta = dugme.dataset.hafta;
 
+    document.querySelector("#haftalar .secili").classList.remove("secili");
+    dugme.classList.add("secili");
+
+    suz();
+  });
+}
 kavramlariYukle();
