@@ -74,7 +74,27 @@ footer p {
   margin: 4px 0 0;
 }
 #tema {
-  margin-top:12px;
+  position:relative;
+  width: 60px;
+  height: 27px;
+  margin: 10px;
+  padding: 0;
+  border-radius: 15px;
+  vertical-align: middle;
+}
+#tema::after{
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 5px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--SSorange);
+  transition: left 0.2s;
+}
+body.koyu #tema::after{
+  left: 33px;
 }
 
 /* Arama ve hafta düğmeleri */
