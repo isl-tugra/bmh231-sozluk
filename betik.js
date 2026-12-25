@@ -1,6 +1,8 @@
 // JSON'dan gelen bütün kavramlar burada durur
 let kavramlar = [];
+//hangi hafta seçili belirler
 let seciliHafta = "tumu";
+// html deki elemanları alıyoruz
 const durum = document.getElementById("durum");
 const kartlar = document.getElementById("kartlar");
 const arama = document.getElementById("arama");
@@ -50,9 +52,11 @@ async function kavramlariYukle() {
   durum.textContent = "Kavramlar yükleniyor...";
 
   try {
+     // dosya gelene kadar bekle
     const yanit = await fetch("kavramlar.json");
+     // dosya gelmediyse hata ver  catch e geç
     if (!yanit.ok) throw new Error("HTTP " + yanit.status);
-
+     // gelen json ı listeye çevir
     kavramlar = await yanit.json();
     durum.textContent = "";
     kartlariCiz(kavramlar);
@@ -61,7 +65,9 @@ async function kavramlariYukle() {
     durum.textContent = "Kavramlar yüklenemedi. Sayfayı yenileyip tekrar deneyin.";
   }
 }
+// hem aramaya hem seçili haftaya uyan kavramları gösterir
 function suz() {
+   // büyük küçük harf fark etmesin diye küçültüyoruz
   const aranan = arama.value.toLocaleLowerCase("tr");
   kartlariCiz(kavramlar.filter(k =>
     (k.terim.toLocaleLowerCase("tr").includes(aranan) ||
@@ -69,7 +75,7 @@ function suz() {
     (seciliHafta === "tumu" || k.hafta === Number(seciliHafta))
   ));
 }
-  
+// kutuya her yazışta suz çalışır
 arama.addEventListener("input",suz);
 
 //seçili haftayı değiştirme
@@ -84,8 +90,8 @@ for (const dugme of dugmeler) {
     suz();
   });
 }
-
+// düğmeye basınca koyu sınıfı yoksa ekler, varsa kaldırır
 const tema= document.getElementById("tema");
 tema.addEventListener("click",()=>{ document.body.classList.toggle("koyu")});
-
+// sayfa açılınca kavramları yükle
 kavramlariYukle();
