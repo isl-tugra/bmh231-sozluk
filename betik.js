@@ -84,4 +84,8 @@ for (const dugme of dugmeler) {
     suz();
   });
 }
+
+const tema= document.getElementById("tema");
+tema.addEventListener("click",()=>{ document.body.classList.toggle("koyu")});
+
 kavramlariYukle();

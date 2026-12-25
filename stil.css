@@ -73,6 +73,9 @@ header p,
 footer p {
   margin: 4px 0 0;
 }
+#tema {
+  margin-top:12px;
+}
 
 /* Arama ve hafta düğmeleri */
 nav label {
